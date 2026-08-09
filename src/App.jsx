@@ -16,15 +16,32 @@ function App(){
       completed:false
     };
 
+
     setTasks((prevTasks) =>[...prevTasks,newTask]);
+
+   
   }
+   function toggleTask(id){
+
+    setTasks((prevTasks)=>
+    
+      prevTasks.map((task)=>
+      task.id == id ? {...task, completed: !task.completed} :task
+
+      )
+
+    );
+
+    }
 
   return (
     <>
     <h1>Todo App</h1>
 
     <TodoForm onAddTask={addTask}/>
-    <TodoList tasks={tasks} />
+    <TodoList tasks={tasks}
+              onToggleTask={toggleTask}
+    />
     
     </>
   )
