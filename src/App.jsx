@@ -2,18 +2,21 @@
 import TodoForm from "./components/TodoForm";
 
 import TodoList from "./components/TodoList";
-import { useState } from "react";
+import { useState,useEffect,useRef } from "react";
  
 function App(){
 
   const [tasks, setTasks] = useState([]);
+  const [toast, setToast] = useState("");
+  const notifiedTasks = useRef(new Set());
 
-  function addTask(title){
+  function addTask(title,deadline){
 
     const newTask={
       id:Date.now(),
       title:title,
-      completed:false
+      completed:false,
+      deadline:deadline
     };
 
 
@@ -33,6 +36,8 @@ function App(){
     );
 
     }
+
+
     function deleteTask(id) {
 
       setTasks((prevTasks)=> 
@@ -47,6 +52,37 @@ function App(){
       ))
 
 }
+useEffect(() => {
+
+    const interval = setInterval(() => {
+
+        tasks.forEach((task) => {
+
+            const deadline = new Date(task.deadline);
+            const now = new Date();
+
+            if (
+                now > deadline &&
+                !notifiedTasks.current.has(task.id)
+            ) {
+                notifiedTasks.current.add(task.id);
+
+                setToast(`Deadline passed: ${task.title}`);
+
+                setTimeout(() => {
+                    setToast("");
+                }, 3000);
+            }
+
+        });
+
+    }, 1000);
+
+    return ()=>{
+      clearInterval(interval)
+    }
+
+}, [tasks]);
 
   return (
     <>
@@ -58,6 +94,7 @@ function App(){
               onDeleteTask={deleteTask}
               onEditTask={editTask}
     />
+    {toast && <h2>{toast}</h2>}
     
     </>
   )

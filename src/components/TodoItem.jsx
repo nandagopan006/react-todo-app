@@ -45,6 +45,9 @@ function handleCancel(){
             ) : (
                 <>
                 <span>{task.title}</span>
+                {task.deadline && (
+                    <p>Deadline: {new Date(task.deadline).toLocaleString()}</p>
+                )}
                 <button onClick={() => onToggleTask(task.id)}>
                     {task.completed ? "Undo" : "Complete"}
                 </button>
