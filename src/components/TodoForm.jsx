@@ -25,7 +25,6 @@ function handleDeadline(event){
 }
 
     return (
-<>
        <form onSubmit={handleSubmit} >
 
         <input type="text" value={title} onChange={handleTitle} placeholder="Enter todo" />
@@ -36,7 +35,7 @@ function handleDeadline(event){
 
 
 </form>
-        </>
+        
     )
 }
 
