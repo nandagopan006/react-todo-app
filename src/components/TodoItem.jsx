@@ -1,28 +1,62 @@
+import { useState } from "react";
+
 // Todo Item
 
-function TodoItem({task, onToggleTask,onDeleteTask}){
+function TodoItem({ task, onToggleTask, onDeleteTask, onEditTask }){
 
+const [isEditing, setIsEditing] = useState(false)
+const [editTitle, setEditTitle] = useState(task.title);
 
+function handleEditTitle(event){
+    setEditTitle(event.target.value)
+}
+
+function handleEdit(){
+    setEditTitle(task.title)
+    setIsEditing(true)
+}
+
+function handleUpdate(){
+    onEditTask(task.id, editTitle)
+    setIsEditing(false)
+}
+
+function handleCancel(){
+    setEditTitle(task.title)
+    setIsEditing(false)
+}
 
     return (
-        <>
-        <h1>Todo items</h1>
         <li>
-        <ul>{task.title}</ul>
-        <button onClick={()=> onToggleTask(task.id) }>
-            {task.completed ? "Undo" : "Complete"}
-
-        
-        </button>
-        <button onClick={() => onDeleteTask(task.id)}>
-            Delete
-
-        </button>
-
+            {isEditing ? (
+                <>
+                <input
+                    type="text"
+                    value={editTitle}
+                    onChange={handleEditTitle}
+                />
+                <button onClick={handleUpdate}>
+                    Update
+                </button>
+                <button onClick={handleCancel}>
+                    Cancel
+                </button>
+                </>
+            ) : (
+                <>
+                <span>{task.title}</span>
+                <button onClick={() => onToggleTask(task.id)}>
+                    {task.completed ? "Undo" : "Complete"}
+                </button>
+                <button onClick={handleEdit}>
+                    Edit
+                </button>
+                <button onClick={() => onDeleteTask(task.id)}>
+                    Delete
+                </button>
+                </>
+            )}
         </li>
-
-
-        </>
     )
 }
 

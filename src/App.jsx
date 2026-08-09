@@ -39,6 +39,14 @@ function App(){
       prevTasks.filter((task)=> task.id !== id));
 
 }
+    function editTask(id, newTitle) {
+      setTasks((prevTasks) =>
+      prevTasks.map((task)=>
+        task.id === id ? {...task,title:newTitle}: task
+       
+      ))
+
+}
 
   return (
     <>
@@ -48,6 +56,7 @@ function App(){
     <TodoList tasks={tasks}
               onToggleTask={toggleTask}
               onDeleteTask={deleteTask}
+              onEditTask={editTask}
     />
     
     </>
