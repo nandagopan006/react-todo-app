@@ -33,6 +33,12 @@ function App(){
     );
 
     }
+    function deleteTask(id) {
+
+      setTasks((prevTasks)=> 
+      prevTasks.filter((task)=> task.id !== id));
+
+}
 
   return (
     <>
@@ -41,6 +47,7 @@ function App(){
     <TodoForm onAddTask={addTask}/>
     <TodoList tasks={tasks}
               onToggleTask={toggleTask}
+              onDeleteTask={deleteTask}
     />
     
     </>

@@ -1,6 +1,6 @@
 // Todo Item
 
-function TodoItem({task, onToggleTask}){
+function TodoItem({task, onToggleTask,onDeleteTask}){
 
 
 
@@ -11,6 +11,12 @@ function TodoItem({task, onToggleTask}){
         <ul>{task.title}</ul>
         <button onClick={()=> onToggleTask(task.id) }>
             {task.completed ? "Undo" : "Complete"}
+
+        
+        </button>
+        <button onClick={() => onDeleteTask(task.id)}>
+            Delete
+
         </button>
 
         </li>
