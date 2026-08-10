@@ -2,7 +2,7 @@ import { useState } from "react";
 
 // Todo Item
 
-function TodoItem({ task, onToggleTask, onDeleteTask, onEditTask }){
+function TodoItem({ task, onToggleTask, onDeleteTask, onEditTask, onShowToast }){
 
 const [isEditing, setIsEditing] = useState(false)
 const [editTitle, setEditTitle] = useState(task.title);
@@ -12,6 +12,11 @@ function handleEditTitle(event){
 }
 
 function handleEdit(){
+
+    if (task.completed) {
+        onShowToast("Completed tasks cannot be edited.")
+        return;
+    }
     setEditTitle(task.title)
     setIsEditing(true)
 }

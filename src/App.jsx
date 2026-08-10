@@ -6,7 +6,12 @@ import { useState,useEffect,useRef } from "react";
  
 function App(){
 
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(()=>{
+
+    const savedTasks = localStorage.getItem("tasks");
+
+    return savedTasks ? JSON.parse(savedTasks) : [];
+  });
   const [toast, setToast] = useState("");
   const notifiedTasks = useRef(new Set());
 
@@ -44,6 +49,14 @@ function App(){
       prevTasks.filter((task)=> task.id !== id));
 
 }
+    function showToast(message) {
+      setToast(message);
+
+      setTimeout(() => {
+        setToast("");
+      }, 3000);
+    }
+
     function editTask(id, newTitle) {
       setTasks((prevTasks) =>
       prevTasks.map((task)=>
@@ -84,6 +97,11 @@ useEffect(() => {
 
 }, [tasks]);
 
+ useEffect(()=>{
+
+      localStorage.setItem("tasks",JSON.stringify(tasks));
+    },[tasks])
+
   return (
     <>
     <h1>Todo App</h1>
@@ -93,6 +111,7 @@ useEffect(() => {
               onToggleTask={toggleTask}
               onDeleteTask={deleteTask}
               onEditTask={editTask}
+              onShowToast={showToast}
     />
     {toast && <h2>{toast}</h2>}
     
