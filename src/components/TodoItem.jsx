@@ -32,7 +32,7 @@ function handleCancel(){
 }
 
     return (
-        <li>
+        <li className={task.completed ? "done" : ""}>
             {isEditing ? (
                 <>
                 <input
@@ -51,7 +51,7 @@ function handleCancel(){
                 <>
                 <span>{task.title}</span>
                 {task.deadline && (
-                    <p>Deadline: {new Date(task.deadline).toLocaleString()}</p>
+                    <p className="deadline">Deadline: {new Date(task.deadline).toLocaleString()}</p>
                 )}
                 <button onClick={() => onToggleTask(task.id)}>
                     {task.completed ? "Undo" : "Complete"}

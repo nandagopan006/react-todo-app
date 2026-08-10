@@ -102,9 +102,19 @@ useEffect(() => {
       localStorage.setItem("tasks",JSON.stringify(tasks));
     },[tasks])
 
+  const totalTasks = tasks.length;
+  const completedTasks = tasks.filter((task) => task.completed).length;
+  const pendingTasks = tasks.filter((task) => !task.completed).length;
+
   return (
     <>
     <h1>Todo App</h1>
+
+    <div className="stats">
+      <span>Total: {totalTasks}</span>
+      <span>Completed: {completedTasks}</span>
+      <span>Not Completed: {pendingTasks}</span>
+    </div>
 
     <TodoForm onAddTask={addTask}/>
     <TodoList tasks={tasks}
@@ -113,7 +123,7 @@ useEffect(() => {
               onEditTask={editTask}
               onShowToast={showToast}
     />
-    {toast && <h2>{toast}</h2>}
+    {toast && <h2 className="toast">{toast}</h2>}
     
     </>
   )
