@@ -3,6 +3,16 @@
 import TodoItem from "./TodoItem";
 function TodoList({ tasks,onToggleTask, onDeleteTask, onEditTask }){
 
+    const totalTasks = tasks.length;
+
+    const completedTasks = tasks.filter(
+        (task) => task.completed
+    ).length;
+
+    const pendingTasks = tasks.filter(
+        (task) => !task.completed
+    ).length;
+
     return (
         <div>
 
@@ -13,7 +23,9 @@ function TodoList({ tasks,onToggleTask, onDeleteTask, onEditTask }){
         ))}
         </ul>
         
-        <h2>total Tasks :{tasks.length}</h2>
+        <h3>Total: {totalTasks}</h3>
+        <h3>Completed: {completedTasks}</h3>
+        <h3>Not Completed: {pendingTasks}</h3>
 
         </div>
     )
