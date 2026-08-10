@@ -54,7 +54,12 @@ function handleCancel(){
                 <button onClick={handleEdit}>
                     Edit
                 </button>
-                <button onClick={() => onDeleteTask(task.id)}>
+                <button onClick={() => {
+                    const confirmed=window.confirm( "Are you sure you want to delete this task?");
+                    if (confirmed){
+                        onDeleteTask(task.id)
+                    }
+                }}>
                     Delete
                 </button>
                 </>
