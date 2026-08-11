@@ -17,6 +17,11 @@ function App(){
 
   function addTask(title,deadline){
 
+    if (!title.trim()) {
+      showToast("Title cannot be empty!");
+      return false;
+    }
+
     const isDuplicate = tasks.some(
       (task) => task.title.trim().toLowerCase() === title.trim().toLowerCase()
     );
@@ -67,6 +72,11 @@ function App(){
     }
 
     function editTask(id, newTitle) {
+
+      if (!newTitle.trim()) {
+        showToast("Title cannot be empty!");
+        return false;
+      }
 
       const isDuplicate = tasks.some(
         (task) =>

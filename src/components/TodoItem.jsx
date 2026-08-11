@@ -6,6 +6,7 @@ function TodoItem({ task, onToggleTask, onDeleteTask, onEditTask, onShowToast })
 
 const [isEditing, setIsEditing] = useState(false)
 const [editTitle, setEditTitle] = useState(task.title);
+const [isRemoving, setIsRemoving] = useState(false);
 
 function handleEditTitle(event){
     setEditTitle(event.target.value)
@@ -35,7 +36,7 @@ function handleCancel(){
 }
 
     return (
-        <li className={task.completed ? "done" : ""}>
+        <li className={`${task.completed ? "done" : ""} ${isRemoving ? "removing" : ""}`}>
             {isEditing ? (
                 <>
                 <input
@@ -43,10 +44,10 @@ function handleCancel(){
                     value={editTitle}
                     onChange={handleEditTitle}
                 />
-                <button onClick={handleUpdate}>
+                <button className="btn-update" onClick={handleUpdate}>
                     Update
                 </button>
-                <button onClick={handleCancel}>
+                <button className="btn-cancel" onClick={handleCancel}>
                     Cancel
                 </button>
                 </>
@@ -56,16 +57,17 @@ function handleCancel(){
                 {task.deadline && (
                     <p className="deadline">Deadline: {new Date(task.deadline).toLocaleString()}</p>
                 )}
-                <button onClick={() => onToggleTask(task.id)}>
+                <button className="btn-complete" onClick={() => onToggleTask(task.id)}>
                     {task.completed ? "Undo" : "Complete"}
                 </button>
-                <button onClick={handleEdit}>
+                <button className="btn-edit" onClick={handleEdit}>
                     Edit
                 </button>
-                <button onClick={() => {
+                <button className="btn-delete" onClick={() => {
                     const confirmed=window.confirm( "Are you sure you want to delete this task?");
                     if (confirmed){
-                        onDeleteTask(task.id)
+                        setIsRemoving(true);
+                        setTimeout(() => onDeleteTask(task.id), 350);
                     }
                 }}>
                     Delete
