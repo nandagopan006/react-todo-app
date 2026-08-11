@@ -16,9 +16,12 @@ function handleTitle(event){
 function handleSubmit(event){
     event.preventDefault();
 
-    onAddTask(title,deadline)
-    setTitle("");
-    setDeadline("")
+    const added = onAddTask(title,deadline)
+
+    if (added) {
+        setTitle("");
+        setDeadline("")
+    }
 }
 function handleDeadline(event){
     setDeadline(event.target.value)

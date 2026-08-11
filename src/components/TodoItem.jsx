@@ -22,8 +22,11 @@ function handleEdit(){
 }
 
 function handleUpdate(){
-    onEditTask(task.id, editTitle)
-    setIsEditing(false)
+    const updated = onEditTask(task.id, editTitle)
+
+    if (updated) {
+        setIsEditing(false)
+    }
 }
 
 function handleCancel(){

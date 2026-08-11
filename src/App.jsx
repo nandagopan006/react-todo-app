@@ -17,6 +17,15 @@ function App(){
 
   function addTask(title,deadline){
 
+    const isDuplicate = tasks.some(
+      (task) => task.title.trim().toLowerCase() === title.trim().toLowerCase()
+    );
+
+    if (isDuplicate) {
+      showToast("Task with this title already exists!");
+      return false;
+    }
+
     const newTask={
       id:Date.now(),
       title:title,
@@ -27,7 +36,7 @@ function App(){
 
     setTasks((prevTasks) =>[...prevTasks,newTask]);
 
-   
+    return true;
   }
    function toggleTask(id){
 
@@ -58,12 +67,25 @@ function App(){
     }
 
     function editTask(id, newTitle) {
+
+      const isDuplicate = tasks.some(
+        (task) =>
+          task.id !== id &&
+          task.title.trim().toLowerCase() === newTitle.trim().toLowerCase()
+      );
+
+      if (isDuplicate) {
+        showToast("Task with this title already exists!");
+        return false;
+      }
+
       setTasks((prevTasks) =>
       prevTasks.map((task)=>
         task.id === id ? {...task,title:newTitle}: task
-       
+
       ))
 
+      return true;
 }
 useEffect(() => {
 
