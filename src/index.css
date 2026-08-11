@@ -1,104 +1,422 @@
-/* Simple Todo App styles */
+/* ===== Monochrome Todo — black & white theme with motion ===== */
+
+:root {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #1c1c1c;
+  --border: #2a2a2a;
+  --border-strong: #3d3d3d;
+  --text: #f5f5f5;
+  --text-muted: #9a9a9a;
+  --text-faint: #666666;
+  --white: #ffffff;
+  --black: #0a0a0a;
+  --radius: 14px;
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.6);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
-  background-color: #ffffff;
-  color: #222222;
-  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.08), transparent),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
 }
 
 #root {
-  max-width: 500px;
+  max-width: 560px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 48px 16px 64px;
 }
+
+/* ===== Headings ===== */
 
 h1 {
   text-align: center;
-  font-size: 26px;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--white);
+  margin: 0 0 26px;
+  animation: fadeDown 0.6s var(--ease-out) both;
 }
 
-/* Form */
-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-input {
-  padding: 8px;
-  font-size: 14px;
-  border: 1px solid #cccccc;
-  border-radius: 4px;
-}
-
-button {
-  padding: 8px 12px;
-  font-size: 14px;
-  border: 1px solid #cccccc;
-  border-radius: 4px;
-  background-color: #f2f2f2;
-  cursor: pointer;
-}
-
-/* Task list */
-ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-li {
-  border: 1px solid #dddddd;
-  border-radius: 4px;
-  padding: 10px;
-  margin-bottom: 10px;
-}
-
-li span {
-  font-size: 16px;
-}
-
-li button {
-  margin-top: 8px;
-  margin-right: 6px;
-  padding: 4px 10px;
-}
-
-/* Completed task text */
-.done span {
-  text-decoration: line-through;
-  color: #888888;
-}
-
-/* Deadline text */
-.deadline {
+/* Inner "Todo List" heading — section label */
+div > h1 {
   font-size: 13px;
-  color: #666666;
-  margin: 4px 0;
+  font-weight: 700;
+  text-align: left;
+  color: var(--text-muted);
+  margin: 34px 0 14px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  animation: fadeDown 0.6s var(--ease-out) 0.15s both;
 }
 
-/* Statistics */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Statistics pills ===== */
+
 .stats {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 20px;
-  font-size: 15px;
-  margin-bottom: 20px;
+  gap: 10px;
+  margin-bottom: 26px;
 }
 
-/* Toast message */
+.stats span {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  transition: border-color 0.25s, color 0.25s, transform 0.25s var(--ease-spring);
+  animation: fadeDown 0.5s var(--ease-out) 0.1s both;
+}
+
+.stats span:hover {
+  border-color: var(--white);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* ===== Form card ===== */
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  animation: fadeUp 0.6s var(--ease-out) 0.2s both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+input {
+  flex: 1 1 160px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+input:focus {
+  border-color: var(--white);
+  background: #222222;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+}
+
+input::placeholder {
+  color: var(--text-faint);
+}
+
+/* ===== Buttons ===== */
+
+button {
+  position: relative;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease-spring),
+    box-shadow 0.25s,
+    background 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+button:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* Add Todo button — solid white on black */
+form button {
+  background: var(--white);
+  color: var(--black);
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.18);
+}
+
+form button:hover {
+  box-shadow: 0 8px 28px rgba(255, 255, 255, 0.28);
+}
+
+/* ===== Task list ===== */
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--white);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-md);
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s,
+    border-color 0.25s,
+    opacity 0.25s;
+  animation: taskIn 0.45s var(--ease-spring) both;
+}
+
+/* Entry animation when a task is added */
+@keyframes taskIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Exit animation when a task is deleted */
+li.removing {
+  animation: taskOut 0.35s var(--ease-out) forwards;
+  pointer-events: none;
+}
+
+@keyframes taskOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    max-height: 200px;
+    margin-bottom: 0;
+  }
+  60% {
+    opacity: 0;
+    transform: translateX(60px) scale(0.94);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(60px) scale(0.94);
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-width: 0;
+  }
+}
+
+li:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-strong);
+  border-left-color: var(--white);
+}
+
+li span {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+  word-break: break-word;
+  transition: color 0.3s;
+}
+
+/* Completed task — dimmed, animated strike */
+.done {
+  border-left-color: var(--text-faint);
+  opacity: 0.6;
+}
+
+.done span {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  animation: strike 0.35s var(--ease-out);
+}
+
+@keyframes strike {
+  from {
+    opacity: 0.3;
+    transform: translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Deadline chip */
+.deadline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin: 4px 0 8px;
+}
+
+.deadline::before {
+  content: "⏱";
+  font-size: 12px;
+}
+
+/* ===== Task action buttons — monochrome outline style ===== */
+
+li button {
+  margin-top: 10px;
+  margin-right: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+li button:hover {
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.2);
+}
+
+/* Primary actions filled */
+.btn-complete,
+.btn-update {
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+}
+
+.btn-complete:hover,
+.btn-update:hover {
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Destructive action — subtle until hovered */
+.btn-delete {
+  color: var(--text-muted);
+}
+
+.btn-delete:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* Edit-mode input inside a task */
+li input {
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+/* ===== Toast message ===== */
+
 .toast {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background-color: #333333;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: normal;
-  padding: 10px 16px;
-  border-radius: 4px;
+  bottom: 24px;
+  right: 24px;
+  left: auto;
+  max-width: calc(100vw - 48px);
+  background: var(--white);
+  color: var(--black);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 22px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
   margin: 0;
+  z-index: 100;
+  animation: toastIn 0.4s var(--ease-spring) both;
+}
+
+@keyframes toastIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== Reduced motion ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== Small screens ===== */
+
+@media (max-width: 480px) {
+  #root {
+    padding: 28px 12px 48px;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  input {
+    flex: 1 1 auto;
+  }
 }
